@@ -27,19 +27,68 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
-'       or just the value of a loan-period field?
+Item <|-- BorrowableItem
+abstract class BorrowableItem {
+  - borrowableWeeks : int
+  - onLoan : boolean
+  - holds : List<Hold>
+  + borrow() : void
+  + reinstate() : void
+  + getOnLoan(): boolean
+  + getLoanablePeriod(): int
+  + getHolds() : List<Hold>
+  + addHold(hold : Hold) : void
+  + removeHold(hold : Hold) : void
+}
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
-'       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
-'       only some items realize?
+BorrowableItem <|-- Book
+class Book {
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
-'       supertype if you think one is warranted.
+}
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
-'       to know about it.
+BorrowableItem <|-- DVD
+class DVD{
 
-' TODO: add the arrows between all of your types.
+}
+
+Item <|-- ReferenceItem
+class ReferenceItem {
+
+}
+
+class Hold {
+  - heldItem : BorrowableItem
+  - heldStartTime : int
+  - holder : Member
+  + getHeldItem() : BorrowableItem
+  + getStartTime() : int
+  + getHolder() : Member
+}
+
+abstract class User {
+  - userNumber: String
+  - password: String
+  + logIn(userNumber: String, password: String): boolean
+}
+
+User <|-- Member
+class Member {
+  - memberNumber: String
+  - lateFee: double
+  - borrowedItems: List<BorrowableItem>
+  - holds: List<Hold>
+  + borrowItem(item: BorrowableItem): void
+  + getBorrowedItems() : List<BorrowableItem>
+  + placeHold(item: BorrowableItem) : void
+  + removeHold(item: BorrowableItem) : void
+  + getHolds() : List<Hold>
+  + clearLateFee(): void
+}
+
+User <|-- Librarian
+class Librarian {
+  + addItemToLibrary(library: Library, item: Item): void
+  + waiveLateFee(member: Member): void
+}
 
 @enduml
