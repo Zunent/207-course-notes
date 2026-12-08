@@ -23,13 +23,14 @@ interface Chargeable {
 }
 
 abstract class Vehicle {
-  - make : String
+  # make : String
   + Vehicle(make : String)
   + maxSpeed(): int
 }
 
 Vehicle <|-- Car
 class Car {
+
   + Car(make : String)
   + maxSpeed() : int
 }
